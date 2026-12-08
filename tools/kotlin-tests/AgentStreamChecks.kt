@@ -31,6 +31,23 @@ private fun naturalCloseControl() {
     println("CONTROL: current stream still delivers its natural close")
 }
 
+/** A network or cable change cuts a long wait short: the next attempt comes at once, not after a minute. */
+private fun kickCutsTheWaitShort() {
+    val link = AgentLink(offline = { true }) { ByteArrayInputStream(byteArrayOf()) }
+    val stream = AgentStream(link, retryMinMs = 60_000, retryMaxMs = 60_000) { _, _ -> }
+    stream.start()
+    val thread = worker(stream)
+    val deadline = System.currentTimeMillis() + 5000
+    while (link.paths.size < 1 && System.currentTimeMillis() < deadline) Thread.sleep(10)
+    check(link.paths.size == 1) { "The first attempt did not come" }
+    stream.kick() // may land before the worker sleeps: then it does nothing, so kick until the second attempt comes
+    while (link.paths.size < 2 && System.currentTimeMillis() < deadline) { Thread.sleep(20); stream.kick() }
+    check(link.paths.size >= 2) { "kick() did not cut the wait short" }
+    stream.stop()
+    thread.ended()
+    println("KICK: a waiting stream tries again at once")
+}
+
 private fun lateClose(): List<String> {
     val closing = CountDownLatch(1)
     val releaseOld = CountDownLatch(1)
@@ -201,5 +218,6 @@ fun main(args: Array<String>) {
     check(waited) { "stop() returned while a delivery was in flight" }
     check(late.isEmpty()) { "Event delivered after stop() returned: $late" }
     naturalCloseControl() // repeated start/stop cleanup still completes
+    kickCutsTheWaitShort()
     openDeliveryCleanup(mode)
 }

@@ -15,4 +15,12 @@
     <string name="conn_not_paired">このスマートフォンはまだパソコンとペアリングされていません。一度パソコンにつなぐか、ペアリング用の QR コードを読み取ってください（PhoneBox の設定 › Wi-Fi &amp; Tailscale）。</string>
     <string name="conn_auto">パソコンが応答しないときに自動で検索</string>
     <string name="conn_auto_hint">この Wi-Fi のすべてのアドレスを試します（確認するのはパソコンの証明書だけで、トークンは送りません）。会社や学校のネットワークではスキャンとして検知されることがあります。パネルが画面に表示されている間だけ、最短 45 秒ごとに検索し、見つからないと間隔を最長 10 分まで延ばします。</string>
+    <string name="conn_reconnect">自動で再接続</string>
+    <string name="conn_reconnect_hint">Wi-Fi やケーブルが変わるとすぐに再試行し、このコンピューターが応答しない間は、応答する別のペア設定済みコンピューターを使います（戻るまで）。</string>
+    <string name="conn_following">%2$s が応答しないため %1$s を使用中です。</string>
+    <string name="conn_computers">ペア設定済みのコンピューター</string>
+    <string name="conn_pc_auto">%1$s：選んだコンピューターがない間は使用可</string>
+    <string name="conn_forget">削除</string>
+    <string name="conn_forget_confirm">%1$s を削除しますか？再び使うには、端末をそのコンピューターに接続するか、ペア設定用 QR コードをスキャンしてください。</string>
+    <string name="conn_forgotten">%1$s を削除しました。</string>
 </resources>

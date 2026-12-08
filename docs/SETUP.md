@@ -348,6 +348,17 @@ uses.
 With several computers (each paired once over USB), the page overview on the phone lists them and switches between
 them over Wi-Fi.
 
+**Reconnecting by itself.** The phone tries the computer again as soon as its Wi-Fi network changes or the cable is
+plugged in or out, instead of waiting out its back-off (up to 30 seconds for the panel, a minute for the clipboard
+bridge); its waits after failures are also spread a little at random, so several phones don't all ask at once. With
+several computers paired, when the chosen one hasn't answered for 30 seconds, the panel uses another paired computer
+that answers (the status line says *via* its name) and goes back to the chosen one once it answers again; plugging in
+a cable or choosing a computer in the page overview ends this at once. It only asks computers this phone is paired
+with, with each one's own certificate and key. Both are in the page overview's Wi-Fi button › **Reconnect
+automatically** (on by default), with a switch per computer saying whether it may be used that way, and **Forget** to
+remove a pairing. When a computer turns the phone's key away (a **New key** on it), the status line says **Key
+refused: pair again**.
+
 ## Updates
 
 The agent checks the latest GitHub release every 6 hours (or **Settings › General › Updates › Check now**) and, with

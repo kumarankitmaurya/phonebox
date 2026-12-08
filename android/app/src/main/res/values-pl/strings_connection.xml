@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Ten telefon nie jest jeszcze sparowany z komputerem. Podłącz go raz do komputera albo zeskanuj kod QR parowania (ustawienia PhoneBox › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Szukaj automatycznie, gdy komputer nie odpowiada</string>
     <string name="conn_auto_hint">Sprawdza każdy adres tej sieci Wi-Fi (weryfikowany jest tylko certyfikat komputera; żaden token nie jest wysyłany), co sieci firmowe lub szkolne mogą zgłosić jako skanowanie. Tylko gdy panel jest na ekranie: najwyżej co 45 sekund, a po nieudanych próbach do 10 minut przerwy.</string>
+    <string name="conn_reconnect">Łącz ponownie automatycznie</string>
+    <string name="conn_reconnect_hint">Próbuje od razu ponownie, gdy zmieni się Wi-Fi lub kabel, a gdy ten komputer nie odpowiada, używa innego sparowanego komputera, który odpowiada (aż ten wróci).</string>
+    <string name="conn_following">Używany jest %1$s, dopóki %2$s nie odpowiada.</string>
+    <string name="conn_computers">Sparowane komputery</string>
+    <string name="conn_pc_auto">%1$s: może być używany, gdy wybranego komputera nie ma</string>
+    <string name="conn_forget">Zapomnij</string>
+    <string name="conn_forget_confirm">Zapomnieć %1$s? Aby go znów używać, podłącz do niego telefon lub zeskanuj jego kod QR parowania.</string>
+    <string name="conn_forgotten">Zapomniano %1$s.</string>
 </resources>

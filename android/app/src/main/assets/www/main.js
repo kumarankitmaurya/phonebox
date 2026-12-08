@@ -78,7 +78,7 @@ export const $ = (id) => document.getElementById(id);
 // The native bridge (window.Android) is in every frame, sandboxed widgets included, so each call carries a key that only
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setBrightness', 'setHomeScreen', 'setOrientation',
-  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
+  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'linkStatus', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
   'phoneApps', 'launchApp', 'updateApp'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__phoneboxKey || '', ...args)]));
@@ -119,6 +119,7 @@ let configRequest = 0;
 let appliedConfigRequest = 0;
 let writeBarrier = 0; // config reads numbered below this started before the panel's own last write
 export let online = null;
+let wasOnline = false; // the panel had a connection since it started: offline is then "reconnecting"
 export let lastTouch = Date.now();
 export let lastUserTouch = 0;     // last real touch or key (rules wait a while after it)
 export let wakeUntil = 0;
@@ -312,6 +313,8 @@ export const playConfiguredSound = (sound, volume, canPlay) => {
   );
 };
 export const transport = () => { try { return bridge ? bridge.transport() : ''; } catch (_) { return ''; } };
+/** {following: the computer used while the chosen one doesn't answer, or null; refused: its key was refused} (the app only). */
+export const linkStatus = () => { try { return bridge?.linkStatus ? JSON.parse(bridge.linkStatus()) || {} : {}; } catch (_) { return {}; } };
 
 /** h('div', 'cls', child, 'text', [more]) */
 export function h(tag, cls, ...kids) {
@@ -1031,7 +1034,12 @@ export function olderVersion(a, b) {
 export function renderStatus(el, o = {}) {
   el.pbStatusOptions = o; // for onAppUpdate, which redraws the line at once
   const via = transport();
-  const name = online ? (D.state?.host || 'PC') + (via === 'wifi' ? ' · ' + t('status.wiFi') : via === 'usb' ? ' · ' + t('status.usb') : '') : online === false ? t('panel.pcNotConnected') : t('panel.connecting');
+  const link = linkStatus();
+  // offline: the key was refused (only pairing again helps), or the panel had a connection and is getting it back
+  const offline = link.refused ? t('panel.keyRefused') : wasOnline ? t('panel.reconnecting') : t('panel.pcNotConnected');
+  const name = online ? (D.state?.host || 'PC') + (via === 'wifi' ? ' · ' + t('status.wiFi') : via === 'usb' ? ' · ' + t('status.usb') : '')
+      + (link.following && via === 'wifi' ? ' · ' + t('panel.following', { name: link.following }) : '')
+    : online === false ? offline : t('panel.connecting');
   const kids = [h('span', 'dot ' + (online ? 'on' : online === false ? 'off' : '')), h('span', null, name)];
   const bat = phoneBattery();
   if (bat) kids.push(h('span', 'sep', '·'), h('span', null, bat));
@@ -4117,6 +4125,7 @@ $('wake')?.querySelector('button').addEventListener('click', () => {
 });
 
 export function setOnline(on) {
+  if (on) wasOnline = true;
   document.body.classList.toggle('offline', !on);
   if (on) { wakeAt = 0; clearInterval(wakeTicker); wakeTicker = 0; }
   wakeRender();
@@ -4233,11 +4242,26 @@ function wokeUp() {
 // of 1 s (#1035): each attempt costs the app a connection, and 10 s is still a quick return once the computer is back.
 let pollFails = 0;
 export const pollWait = (fails) => (fails > 0 ? Math.min(10_000, 1000 * 2 ** fails) : 1000);
+/** A wait after failures, up to a fifth shorter at random (never longer, so a returning computer is still found within
+ *  10 s), so phones that lost the computer together don't all ask in the same second. */
+export const spread = (ms, r = Math.random()) => Math.round(ms * (0.8 + 0.2 * Math.min(1, Math.max(0, r))));
+let pollTimer = 0;
+let pollBusy = false; // a poll request is on its way: a link change only resets the back-off, the answer schedules the next one
+
+// The app calls this when the phone's network or USB link changes (Connection settings › Reconnect automatically):
+// the poll asks at once instead of waiting out its back-off.
+window.onLinkChange = () => {
+  pollFails = 0;
+  if (!pollBusy) poll();
+};
 
 export async function poll() {
+  clearTimeout(pollTimer);
+  pollTimer = 0;
   // a pending replay must go through even while the stream is live: the stream only sends events newer than
   // its own connect, so the poll is the only way to get the ones the restarted agent queued before it
-  if (idle()) { setTimeout(poll, 2000); return; }
+  if (idle()) { pollTimer = setTimeout(poll, 2000); return; }
+  pollBusy = true;
   if (!streaming() || evReplay) {
     const replay = evReplay, gen = evGen;
     try {
@@ -4249,7 +4273,8 @@ export async function poll() {
     }
     catch (_) { if (!streaming()) { setOnline(false); pollFails++; } }
   } else pollFails = 0; // the live stream answers
-  setTimeout(poll, pollWait(pollFails));
+  pollBusy = false;
+  pollTimer = setTimeout(poll, pollFails > 0 ? spread(pollWait(pollFails)) : pollWait(0));
 }
 
 // The status pulses (session dots, OBS LED, on-air sign, dictation mic, radio equalizer) are stepped here, not by CSS animations:

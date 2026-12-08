@@ -21,7 +21,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "The phone did not answer at that address. Check the IP address, the port and the network.",
       "s.conn.wifiErr.notPaired": "The phone refused the connection. Pair this computer first.",
       "s.conn.wifiErr.pairFailed": "Pairing failed. Open a new pairing code on the phone and check the pairing port.",
-      "s.conn.wifiErr.connectFailed": "Connection failed. Check the address and port on the main Wireless debugging screen."
+      "s.conn.wifiErr.connectFailed": "Connection failed. Check the address and port on the main Wireless debugging screen.",
+      "panel.reconnecting": "Reconnecting…",
+      "panel.keyRefused": "Key refused: pair again",
+      "panel.following": "via {name}"
     }
   },
   "tr": {
@@ -44,7 +47,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Telefon bu adreste yanıt vermedi. IP adresini, portu ve ağı kontrol edin.",
       "s.conn.wifiErr.notPaired": "Telefon bağlantıyı reddetti. Önce bu bilgisayarı eşleyin.",
       "s.conn.wifiErr.pairFailed": "Eşleme başarısız oldu. Telefonda yeni bir eşleme kodu açın ve eşleme portunu kontrol edin.",
-      "s.conn.wifiErr.connectFailed": "Bağlantı başarısız oldu. Kablosuz hata ayıklama ana ekranındaki adresi ve portu kontrol edin."
+      "s.conn.wifiErr.connectFailed": "Bağlantı başarısız oldu. Kablosuz hata ayıklama ana ekranındaki adresi ve portu kontrol edin.",
+      "panel.reconnecting": "Yeniden bağlanıyor…",
+      "panel.keyRefused": "Anahtar reddedildi: yeniden eşleyin",
+      "panel.following": "{name} üzerinden"
     }
   },
   "de": {
@@ -67,7 +73,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Das Telefon hat unter dieser Adresse nicht geantwortet. Prüfe IP-Adresse, Port und Netzwerk.",
       "s.conn.wifiErr.notPaired": "Das Telefon hat die Verbindung abgelehnt. Kopple zuerst diesen Computer.",
       "s.conn.wifiErr.pairFailed": "Koppeln fehlgeschlagen. Öffne auf dem Telefon einen neuen Kopplungscode und prüfe den Kopplungsport.",
-      "s.conn.wifiErr.connectFailed": "Verbindung fehlgeschlagen. Prüfe Adresse und Port auf dem Hauptbildschirm von „Debugging über WLAN“."
+      "s.conn.wifiErr.connectFailed": "Verbindung fehlgeschlagen. Prüfe Adresse und Port auf dem Hauptbildschirm von „Debugging über WLAN“.",
+      "panel.reconnecting": "Verbinde erneut…",
+      "panel.keyRefused": "Schlüssel abgelehnt: neu koppeln",
+      "panel.following": "über {name}"
     }
   },
   "fr": {
@@ -90,7 +99,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Le téléphone n'a pas répondu à cette adresse. Vérifiez l'adresse IP, le port et le réseau.",
       "s.conn.wifiErr.notPaired": "Le téléphone a refusé la connexion. Associez d'abord cet ordinateur.",
       "s.conn.wifiErr.pairFailed": "L'association a échoué. Affichez un nouveau code d'association sur le téléphone et vérifiez le port d'association.",
-      "s.conn.wifiErr.connectFailed": "La connexion a échoué. Vérifiez l'adresse et le port sur l'écran principal Débogage sans fil."
+      "s.conn.wifiErr.connectFailed": "La connexion a échoué. Vérifiez l'adresse et le port sur l'écran principal Débogage sans fil.",
+      "panel.reconnecting": "Reconnexion…",
+      "panel.keyRefused": "Clé refusée : associez à nouveau",
+      "panel.following": "via {name}"
     }
   },
   "es": {
@@ -113,7 +125,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "El teléfono no respondió en esa dirección. Revisa la dirección IP, el puerto y la red.",
       "s.conn.wifiErr.notPaired": "El teléfono rechazó la conexión. Empareja primero este ordenador.",
       "s.conn.wifiErr.pairFailed": "El emparejamiento falló. Abre un código de emparejamiento nuevo en el teléfono y revisa el puerto de emparejamiento.",
-      "s.conn.wifiErr.connectFailed": "La conexión falló. Revisa la dirección y el puerto en la pantalla principal de Depuración inalámbrica."
+      "s.conn.wifiErr.connectFailed": "La conexión falló. Revisa la dirección y el puerto en la pantalla principal de Depuración inalámbrica.",
+      "panel.reconnecting": "Reconectando…",
+      "panel.keyRefused": "Clave rechazada: vuelve a vincular",
+      "panel.following": "a través de {name}"
     }
   },
   "it": {
@@ -136,7 +151,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Il telefono non ha risposto a quell'indirizzo. Controlla l'indirizzo IP, la porta e la rete.",
       "s.conn.wifiErr.notPaired": "Il telefono ha rifiutato la connessione. Accoppia prima questo computer.",
       "s.conn.wifiErr.pairFailed": "Accoppiamento non riuscito. Apri un nuovo codice di accoppiamento sul telefono e controlla la porta di accoppiamento.",
-      "s.conn.wifiErr.connectFailed": "Connessione non riuscita. Controlla l'indirizzo e la porta nella schermata principale di Debug wireless."
+      "s.conn.wifiErr.connectFailed": "Connessione non riuscita. Controlla l'indirizzo e la porta nella schermata principale di Debug wireless.",
+      "panel.reconnecting": "Riconnessione…",
+      "panel.keyRefused": "Chiave rifiutata: associa di nuovo",
+      "panel.following": "tramite {name}"
     }
   },
   "pt": {
@@ -159,7 +177,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "O telefone não respondeu nesse endereço. Verifique o endereço IP, a porta e a rede.",
       "s.conn.wifiErr.notPaired": "O telefone recusou a ligação. Sincronize primeiro este computador.",
       "s.conn.wifiErr.pairFailed": "A sincronização falhou. Abra um novo código de sincronização no telefone e verifique a porta de sincronização.",
-      "s.conn.wifiErr.connectFailed": "A ligação falhou. Verifique o endereço e a porta no ecrã principal de Depuração sem fios."
+      "s.conn.wifiErr.connectFailed": "A ligação falhou. Verifique o endereço e a porta no ecrã principal de Depuração sem fios.",
+      "panel.reconnecting": "A voltar a ligar…",
+      "panel.keyRefused": "Chave recusada: emparelhe de novo",
+      "panel.following": "através de {name}"
     }
   },
   "pt-BR": {
@@ -182,7 +203,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "O telefone não respondeu nesse endereço. Verifique o endereço IP, a porta e a rede.",
       "s.conn.wifiErr.notPaired": "O telefone recusou a conexão. Pareie este computador primeiro.",
       "s.conn.wifiErr.pairFailed": "O pareamento falhou. Abra um novo código de pareamento no telefone e verifique a porta de pareamento.",
-      "s.conn.wifiErr.connectFailed": "A conexão falhou. Verifique o endereço e a porta na tela principal de Depuração por Wi-Fi."
+      "s.conn.wifiErr.connectFailed": "A conexão falhou. Verifique o endereço e a porta na tela principal de Depuração por Wi-Fi.",
+      "panel.reconnecting": "Reconectando…",
+      "panel.keyRefused": "Chave recusada: pareie de novo",
+      "panel.following": "via {name}"
     }
   },
   "ro": {
@@ -205,7 +229,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Telefonul nu a răspuns la această adresă. Verifică adresa IP, portul și rețeaua.",
       "s.conn.wifiErr.notPaired": "Telefonul a refuzat conexiunea. Asociază mai întâi acest computer.",
       "s.conn.wifiErr.pairFailed": "Asocierea a eșuat. Deschide un cod de asociere nou pe telefon și verifică portul de asociere.",
-      "s.conn.wifiErr.connectFailed": "Conectarea a eșuat. Verifică adresa și portul de pe ecranul principal Remedierea erorilor wireless."
+      "s.conn.wifiErr.connectFailed": "Conectarea a eșuat. Verifică adresa și portul de pe ecranul principal Remedierea erorilor wireless.",
+      "panel.reconnecting": "Se reconectează…",
+      "panel.keyRefused": "Cheie refuzată: asociază din nou",
+      "panel.following": "prin {name}"
     }
   },
   "nl": {
@@ -228,7 +255,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "De telefoon reageerde niet op dat adres. Controleer het IP-adres, de poort en het netwerk.",
       "s.conn.wifiErr.notPaired": "De telefoon weigerde de verbinding. Koppel eerst deze computer.",
       "s.conn.wifiErr.pairFailed": "Koppelen mislukt. Open een nieuwe koppelingscode op de telefoon en controleer de koppelingspoort.",
-      "s.conn.wifiErr.connectFailed": "Verbinden mislukt. Controleer het adres en de poort op het hoofdscherm van Draadloze foutopsporing."
+      "s.conn.wifiErr.connectFailed": "Verbinden mislukt. Controleer het adres en de poort op het hoofdscherm van Draadloze foutopsporing.",
+      "panel.reconnecting": "Opnieuw verbinden…",
+      "panel.keyRefused": "Sleutel geweigerd: opnieuw koppelen",
+      "panel.following": "via {name}"
     }
   },
   "pl": {
@@ -251,7 +281,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Telefon nie odpowiedział pod tym adresem. Sprawdź adres IP, port i sieć.",
       "s.conn.wifiErr.notPaired": "Telefon odrzucił połączenie. Najpierw sparuj ten komputer.",
       "s.conn.wifiErr.pairFailed": "Parowanie nie powiodło się. Otwórz nowy kod parowania na telefonie i sprawdź port parowania.",
-      "s.conn.wifiErr.connectFailed": "Połączenie nie powiodło się. Sprawdź adres i port na głównym ekranie Debugowanie bezprzewodowe."
+      "s.conn.wifiErr.connectFailed": "Połączenie nie powiodło się. Sprawdź adres i port na głównym ekranie Debugowanie bezprzewodowe.",
+      "panel.reconnecting": "Ponowne łączenie…",
+      "panel.keyRefused": "Klucz odrzucony: sparuj ponownie",
+      "panel.following": "przez {name}"
     }
   },
   "ru": {
@@ -274,7 +307,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Телефон не ответил по этому адресу. Проверьте IP-адрес, порт и сеть.",
       "s.conn.wifiErr.notPaired": "Телефон отклонил подключение. Сначала выполните сопряжение с этим компьютером.",
       "s.conn.wifiErr.pairFailed": "Сопряжение не удалось. Откройте новый код сопряжения на телефоне и проверьте порт сопряжения.",
-      "s.conn.wifiErr.connectFailed": "Подключение не удалось. Проверьте адрес и порт на главном экране «Отладка по Wi-Fi»."
+      "s.conn.wifiErr.connectFailed": "Подключение не удалось. Проверьте адрес и порт на главном экране «Отладка по Wi-Fi».",
+      "panel.reconnecting": "Переподключение…",
+      "panel.keyRefused": "Ключ отклонён: выполните сопряжение снова",
+      "panel.following": "через {name}"
     }
   },
   "el": {
@@ -297,7 +333,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Το τηλέφωνο δεν απάντησε σε αυτή τη διεύθυνση. Ελέγξτε τη διεύθυνση IP, τη θύρα και το δίκτυο.",
       "s.conn.wifiErr.notPaired": "Το τηλέφωνο απέρριψε τη σύνδεση. Κάντε πρώτα σύζευξη αυτού του υπολογιστή.",
       "s.conn.wifiErr.pairFailed": "Η σύζευξη απέτυχε. Ανοίξτε νέο κωδικό σύζευξης στο τηλέφωνο και ελέγξτε τη θύρα σύζευξης.",
-      "s.conn.wifiErr.connectFailed": "Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση και τη θύρα στην κύρια οθόνη Ασύρματος εντοπισμός σφαλμάτων."
+      "s.conn.wifiErr.connectFailed": "Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση και τη θύρα στην κύρια οθόνη Ασύρματος εντοπισμός σφαλμάτων.",
+      "panel.reconnecting": "Επανασύνδεση…",
+      "panel.keyRefused": "Το κλειδί απορρίφθηκε: κάντε ξανά σύζευξη",
+      "panel.following": "μέσω {name}"
     }
   },
   "vi": {
@@ -320,7 +359,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Điện thoại không phản hồi ở địa chỉ đó. Hãy kiểm tra địa chỉ IP, cổng và mạng.",
       "s.conn.wifiErr.notPaired": "Điện thoại đã từ chối kết nối. Hãy ghép nối máy tính này trước.",
       "s.conn.wifiErr.pairFailed": "Ghép nối không thành công. Hãy mở mã ghép nối mới trên điện thoại và kiểm tra cổng ghép nối.",
-      "s.conn.wifiErr.connectFailed": "Kết nối không thành công. Hãy kiểm tra địa chỉ và cổng trên màn hình chính của Gỡ lỗi qua Wi-Fi."
+      "s.conn.wifiErr.connectFailed": "Kết nối không thành công. Hãy kiểm tra địa chỉ và cổng trên màn hình chính của Gỡ lỗi qua Wi-Fi.",
+      "panel.reconnecting": "Đang kết nối lại…",
+      "panel.keyRefused": "Khóa bị từ chối: hãy ghép nối lại",
+      "panel.following": "qua {name}"
     }
   },
   "zh": {
@@ -343,7 +385,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "手机在该地址上没有响应。请检查 IP 地址、端口和网络。",
       "s.conn.wifiErr.notPaired": "手机拒绝了连接。请先配对这台电脑。",
       "s.conn.wifiErr.pairFailed": "配对失败。请在手机上打开新的配对码，并检查配对端口。",
-      "s.conn.wifiErr.connectFailed": "连接失败。请检查“无线调试”主界面上的地址和端口。"
+      "s.conn.wifiErr.connectFailed": "连接失败。请检查“无线调试”主界面上的地址和端口。",
+      "panel.reconnecting": "正在重新连接…",
+      "panel.keyRefused": "密钥被拒绝：请重新配对",
+      "panel.following": "通过 {name}"
     }
   },
   "ja": {
@@ -366,7 +411,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "そのアドレスで電話が応答しませんでした。IP アドレス、ポート、ネットワークを確認してください。",
       "s.conn.wifiErr.notPaired": "電話が接続を拒否しました。先にこのコンピューターをペア設定してください。",
       "s.conn.wifiErr.pairFailed": "ペア設定に失敗しました。電話で新しいペア設定コードを表示し、ペア設定用のポートを確認してください。",
-      "s.conn.wifiErr.connectFailed": "接続に失敗しました。[ワイヤレス デバッグ] のメイン画面のアドレスとポートを確認してください。"
+      "s.conn.wifiErr.connectFailed": "接続に失敗しました。[ワイヤレス デバッグ] のメイン画面のアドレスとポートを確認してください。",
+      "panel.reconnecting": "再接続中…",
+      "panel.keyRefused": "キーが拒否されました：もう一度ペア設定してください",
+      "panel.following": "{name} 経由"
     }
   },
   "ko": {
@@ -389,7 +437,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "해당 주소에서 휴대폰이 응답하지 않았습니다. IP 주소, 포트, 네트워크를 확인하세요.",
       "s.conn.wifiErr.notPaired": "휴대폰이 연결을 거부했습니다. 먼저 이 컴퓨터를 페어링하세요.",
       "s.conn.wifiErr.pairFailed": "페어링에 실패했습니다. 휴대폰에서 새 페어링 코드를 열고 페어링 포트를 확인하세요.",
-      "s.conn.wifiErr.connectFailed": "연결에 실패했습니다. 무선 디버깅 기본 화면의 주소와 포트를 확인하세요."
+      "s.conn.wifiErr.connectFailed": "연결에 실패했습니다. 무선 디버깅 기본 화면의 주소와 포트를 확인하세요.",
+      "panel.reconnecting": "다시 연결 중…",
+      "panel.keyRefused": "키 거부됨: 다시 페어링하세요",
+      "panel.following": "{name} 경유"
     }
   },
   "id": {
@@ -412,7 +463,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Telepon tidak menjawab di alamat itu. Periksa alamat IP, port, dan jaringan.",
       "s.conn.wifiErr.notPaired": "Telepon menolak koneksi. Sambungkan komputer ini terlebih dahulu.",
       "s.conn.wifiErr.pairFailed": "Penyambungan gagal. Buka kode penyambungan baru di telepon dan periksa port penyambungan.",
-      "s.conn.wifiErr.connectFailed": "Koneksi gagal. Periksa alamat dan port di layar utama Proses debug nirkabel."
+      "s.conn.wifiErr.connectFailed": "Koneksi gagal. Periksa alamat dan port di layar utama Proses debug nirkabel.",
+      "panel.reconnecting": "Menghubungkan lagi…",
+      "panel.keyRefused": "Kunci ditolak: sambungkan ulang",
+      "panel.following": "lewat {name}"
     }
   },
   "th": {
@@ -435,7 +489,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "โทรศัพท์ไม่ตอบสนองที่ที่อยู่นั้น ตรวจสอบที่อยู่ IP พอร์ต และเครือข่าย",
       "s.conn.wifiErr.notPaired": "โทรศัพท์ปฏิเสธการเชื่อมต่อ จับคู่คอมพิวเตอร์เครื่องนี้ก่อน",
       "s.conn.wifiErr.pairFailed": "จับคู่ไม่สำเร็จ เปิดรหัสการจับคู่ใหม่บนโทรศัพท์และตรวจสอบพอร์ตสำหรับจับคู่",
-      "s.conn.wifiErr.connectFailed": "เชื่อมต่อไม่สำเร็จ ตรวจสอบที่อยู่และพอร์ตบนหน้าจอหลักของการแก้ไขข้อบกพร่องผ่าน Wi-Fi"
+      "s.conn.wifiErr.connectFailed": "เชื่อมต่อไม่สำเร็จ ตรวจสอบที่อยู่และพอร์ตบนหน้าจอหลักของการแก้ไขข้อบกพร่องผ่าน Wi-Fi",
+      "panel.reconnecting": "กำลังเชื่อมต่อใหม่…",
+      "panel.keyRefused": "คีย์ถูกปฏิเสธ: จับคู่ใหม่",
+      "panel.following": "ผ่าน {name}"
     }
   },
   "uk": {
@@ -458,7 +515,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Телефон не відповів за цією адресою. Перевірте IP-адресу, порт і мережу.",
       "s.conn.wifiErr.notPaired": "Телефон відхилив підключення. Спершу створіть пару з цим комп'ютером.",
       "s.conn.wifiErr.pairFailed": "Не вдалося створити пару. Відкрийте новий код на телефоні й перевірте порт для створення пари.",
-      "s.conn.wifiErr.connectFailed": "Не вдалося підключитися. Перевірте адресу й порт на головному екрані «Налагодження через Wi-Fi»."
+      "s.conn.wifiErr.connectFailed": "Не вдалося підключитися. Перевірте адресу й порт на головному екрані «Налагодження через Wi-Fi».",
+      "panel.reconnecting": "Перепід’єднання…",
+      "panel.keyRefused": "Ключ відхилено: виконайте з’єднання знову",
+      "panel.following": "через {name}"
     }
   },
   "hi": {
@@ -481,7 +541,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "उस पते पर फ़ोन ने जवाब नहीं दिया। IP पता, पोर्ट और नेटवर्क जाँचें।",
       "s.conn.wifiErr.notPaired": "फ़ोन ने कनेक्शन अस्वीकार कर दिया। पहले इस कंप्यूटर को जोड़ें।",
       "s.conn.wifiErr.pairFailed": "जोड़ना विफल रहा। फ़ोन पर जोड़ने का नया कोड खोलें और जोड़ने वाला पोर्ट जाँचें।",
-      "s.conn.wifiErr.connectFailed": "कनेक्शन विफल रहा। वॉयरलेस डीबगिंग की मुख्य स्क्रीन पर पता और पोर्ट जाँचें।"
+      "s.conn.wifiErr.connectFailed": "कनेक्शन विफल रहा। वॉयरलेस डीबगिंग की मुख्य स्क्रीन पर पता और पोर्ट जाँचें।",
+      "panel.reconnecting": "फिर से कनेक्ट हो रहा है…",
+      "panel.keyRefused": "कुंजी अस्वीकार: फिर से पेयर करें",
+      "panel.following": "{name} के ज़रिए"
     }
   },
   "cs": {
@@ -504,7 +567,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "Telefon na této adrese neodpověděl. Zkontrolujte IP adresu, port a síť.",
       "s.conn.wifiErr.notPaired": "Telefon připojení odmítl. Nejprve spárujte tento počítač.",
       "s.conn.wifiErr.pairFailed": "Párování se nezdařilo. Otevřete na telefonu nový párovací kód a zkontrolujte port pro párování.",
-      "s.conn.wifiErr.connectFailed": "Připojení se nezdařilo. Zkontrolujte adresu a port na hlavní obrazovce Bezdrátové ladění."
+      "s.conn.wifiErr.connectFailed": "Připojení se nezdařilo. Zkontrolujte adresu a port na hlavní obrazovce Bezdrátové ladění.",
+      "panel.reconnecting": "Opětovné připojování…",
+      "panel.keyRefused": "Klíč odmítnut: spárujte znovu",
+      "panel.following": "přes {name}"
     }
   },
   "ar": {
@@ -527,7 +593,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "لم يستجب الهاتف على هذا العنوان. تحقق من عنوان IP والمنفذ والشبكة.",
       "s.conn.wifiErr.notPaired": "رفض الهاتف الاتصال. أقرن هذا الكمبيوتر أولًا.",
       "s.conn.wifiErr.pairFailed": "فشل الإقران. افتح رمز إقران جديدًا على الهاتف وتحقق من منفذ الإقران.",
-      "s.conn.wifiErr.connectFailed": "فشل الاتصال. تحقق من العنوان والمنفذ في الشاشة الرئيسية لتصحيح الأخطاء اللاسلكي."
+      "s.conn.wifiErr.connectFailed": "فشل الاتصال. تحقق من العنوان والمنفذ في الشاشة الرئيسية لتصحيح الأخطاء اللاسلكي.",
+      "panel.reconnecting": "جارٍ إعادة الاتصال…",
+      "panel.keyRefused": "رُفض المفتاح: أعد الإقران",
+      "panel.following": "عبر {name}"
     }
   },
   "zh-Hant": {
@@ -550,7 +619,10 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "s.conn.wifiErr.unreachable": "手機未在該位址回應。請檢查 IP 位址、通訊埠和網路。",
       "s.conn.wifiErr.notPaired": "手機拒絕了連線。請先配對這台電腦。",
       "s.conn.wifiErr.pairFailed": "配對失敗。請在手機上開啟新的配對碼，並檢查配對通訊埠。",
-      "s.conn.wifiErr.connectFailed": "連線失敗。請檢查「無線偵錯」主畫面上的位址和通訊埠。"
+      "s.conn.wifiErr.connectFailed": "連線失敗。請檢查「無線偵錯」主畫面上的位址和通訊埠。",
+      "panel.reconnecting": "正在重新連線…",
+      "panel.keyRefused": "金鑰遭拒：請重新配對",
+      "panel.following": "經由 {name}"
     }
   }
 }));

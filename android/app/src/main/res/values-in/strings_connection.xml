@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Ponsel ini belum tersanding dengan komputer. Colokkan sekali ke komputer, atau pindai kode QR penyandingan (pengaturan PhoneBox › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Cari otomatis saat komputer tidak menjawab</string>
     <string name="conn_auto_hint">Mencoba setiap alamat di Wi-Fi ini (hanya sertifikat komputer yang diperiksa; tidak ada token yang dikirim), yang bisa dianggap pemindaian oleh jaringan kantor atau sekolah. Hanya saat panel tampil di layar: paling sering tiap 45 detik, hingga 10 menit sekali setelah beberapa kali tidak ketemu.</string>
+    <string name="conn_reconnect">Hubungkan lagi otomatis</string>
+    <string name="conn_reconnect_hint">Langsung mencoba lagi saat Wi-Fi atau kabel berubah, dan selama komputer ini tidak menjawab, memakai komputer tersambung lain yang menjawab (sampai komputer ini kembali).</string>
+    <string name="conn_following">Memakai %1$s selama %2$s tidak menjawab.</string>
+    <string name="conn_computers">Komputer tersambung</string>
+    <string name="conn_pc_auto">%1$s: boleh dipakai selama komputer pilihan tidak ada</string>
+    <string name="conn_forget">Lupakan</string>
+    <string name="conn_forget_confirm">Lupakan %1$s? Untuk memakainya lagi, colokkan ponsel ke komputer itu atau pindai kode QR penyambungannya.</string>
+    <string name="conn_forgotten">%1$s dilupakan.</string>
 </resources>

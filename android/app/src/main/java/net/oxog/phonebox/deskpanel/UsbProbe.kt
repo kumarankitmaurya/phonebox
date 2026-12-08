@@ -72,4 +72,6 @@ internal class UsbHealth(
     @Synchronized fun down() { downUntil = clock() + downForMs; okUntil = 0 }
     /** A request over USB failed: the next one probes again. */
     @Synchronized fun unsure() { okUntil = 0 }
+    /** The phone's USB link changed (plugged in or out): forget both, so the next request probes at once. */
+    @Synchronized fun reset() { okUntil = 0; downUntil = 0 }
 }

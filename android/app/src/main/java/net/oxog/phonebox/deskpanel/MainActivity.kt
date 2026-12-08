@@ -86,6 +86,19 @@ class MainActivity : Activity(), SensorEventListener {
     @Volatile private var destroyed = false
     private val dictation by lazy { Dictation(this) { script -> if (!destroyed) web.evaluateJavascript(script, null) } }
     private lateinit var link: AgentLink
+    /**
+     * Network and USB changes while the panel is on screen: the stream and the page's poll try the computer again at once
+     * instead of waiting out their back-off (Connection settings › Reconnect automatically).
+     */
+    private val connectionEvents by lazy {
+        ConnectionEvents(this) { reason ->
+            if (destroyed || !hasWeb) return@ConnectionEvents
+            Log.i("PhoneBox", "connection event: $reason")
+            link.linkChanged()
+            stream.kick()
+            web.evaluateJavascript("window.onLinkChange && window.onLinkChange()", null)
+        }
+    }
     private lateinit var stream: AgentStream
     @Volatile private var resumed = false
     @Volatile private var volumeKeysFlipPages = true
@@ -664,6 +677,42 @@ class MainActivity : Activity(), SensorEventListener {
                 text = context.getString(R.string.conn_auto_hint)
                 alpha = 0.7f
             })
+            // on by default: network and cable changes are tried at once, and another paired computer is used while this one is away
+            addView(android.widget.CheckBox(this@MainActivity).apply {
+                text = context.getString(R.string.conn_reconnect)
+                isChecked = AgentLink.autoReconnect(context)
+                setOnCheckedChangeListener { _, on -> AgentLink.setAutoReconnect(context, on) }
+            })
+            addView(TextView(context).apply {
+                text = context.getString(R.string.conn_reconnect_hint)
+                alpha = 0.7f
+            })
+            link.followingPc()?.let { other ->
+                addView(TextView(context).apply { text = context.getString(R.string.conn_following, other, info.name.ifBlank { "PC" }) })
+            }
+            val computers = link.pcNames()
+            if (computers.size > 1) {
+                addView(TextView(context).apply {
+                    text = context.getString(R.string.conn_computers)
+                    setPadding(0, pad / 2, 0, 0)
+                })
+                for ((id, name) in computers) {
+                    val label = name.ifBlank { "PC" }
+                    addView(android.widget.LinearLayout(this@MainActivity).apply {
+                        orientation = android.widget.LinearLayout.HORIZONTAL
+                        addView(android.widget.CheckBox(this@MainActivity).apply {
+                            text = context.getString(R.string.conn_pc_auto, label)
+                            isChecked = link.pcAutoConnect(id)
+                            setOnCheckedChangeListener { _, on -> link.setPcAutoConnect(id, on) }
+                        }, android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                        addView(android.widget.Button(this@MainActivity).apply {
+                            text = context.getString(R.string.conn_forget)
+                            isAllCaps = false
+                            setOnClickListener { confirmForget(context, id, label) }
+                        })
+                    })
+                }
+            }
         }
         val reconnect = { stream.stop(); if (resumed) stream.start() }
         AlertDialog.Builder(this)
@@ -691,6 +740,22 @@ class MainActivity : Activity(), SensorEventListener {
             .show()
             .pairingButtons(context)
             .also { it.getButton(AlertDialog.BUTTON_NEUTRAL)?.isAllCaps = false }
+    }
+
+    /** Connection settings › Forget: asks first, since only pairing again (cable or QR code) brings the computer back. */
+    private fun confirmForget(context: Context, id: String, name: String) {
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setMessage(context.getString(R.string.conn_forget_confirm, name))
+            .setPositiveButton(context.getString(R.string.conn_forget)) { _, _ ->
+                link.forget(id)
+                Toast.makeText(context, context.getString(R.string.conn_forgotten, name), Toast.LENGTH_LONG).show()
+                stream.stop(); if (resumed) stream.start()
+            }
+            .setNegativeButton(context.getString(R.string.pair_negative), null)
+            .setOnDismissListener { hideSystemUi() }
+            .show()
+            .pairingButtons(context)
     }
 
     private fun pair(pairing: AgentLink.PairLink, context: Context) {
@@ -901,6 +966,7 @@ class MainActivity : Activity(), SensorEventListener {
         web.evaluateJavascript("window.onAppPause && window.onAppPause(false)", null) // the panel catches up at once
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
+        connectionEvents.start()
         // the phone's own music for the Now playing widget: told about every change while the panel is on screen, and
         // handed what is playing now (the page also asks once when it starts)
         PhoneMediaMonitor.onChange = { json -> pushPhoneMedia(json) }
@@ -931,6 +997,7 @@ class MainActivity : Activity(), SensorEventListener {
             torch.set(false)
         }
         link.searchesAutomatically = false
+        if (hasWeb) connectionEvents.stop()
         PhoneMediaMonitor.onChange = null
         dictation.cancel(0) // the microphone is never left open behind another app or a dark screen
         sensors?.unregisterListener(this)
@@ -1237,6 +1304,11 @@ class MainActivity : Activity(), SensorEventListener {
         /** "usb", "wifi" or "none": how the last agent request was delivered. */
         @JavascriptInterface
         fun transport(key: String): String = if (ok(key)) link.route.name.lowercase() else ""
+
+        /** For the status line: {"following": the computer used while the chosen one doesn't answer, or null; "refused": its key was refused}. */
+        @JavascriptInterface
+        fun linkStatus(key: String): String = if (!ok(key)) "{}" else
+            JSONObject().put("following", link.followingPc() ?: JSONObject.NULL).put("refused", link.keyRefused).toString()
 
         /** Whether the volume keys flip pages (true) or change the phone's volume (false). */
         @JavascriptInterface

@@ -43,8 +43,18 @@ class ClipboardService : Service() {
      * Held in a field: SharedPreferences keeps its listeners weakly. Posted, never run inside the change: building the new
      * AgentLink can itself save (moving an old pairing), and a restart nested in restartStream would leave two streams.
      */
-    private val pairingChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+    private val pairingChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        // the Reconnect automatically switches don't change which computer the stream talks to
+        if (key?.startsWith("auto_") == true) return@OnSharedPreferenceChangeListener
         main.post { if (wanted && BridgePrefs.clipboardEnabled(this)) restartStream() }
+    }
+
+    /** Network and USB changes: a stream waiting out its back-off (up to a minute) tries again at once. */
+    private val connectionEvents by lazy {
+        ConnectionEvents(this) { _ ->
+            link?.linkChanged()
+            stream?.kick()
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -52,6 +62,7 @@ class ClipboardService : Service() {
     override fun onCreate() {
         super.onCreate()
         getSharedPreferences(AgentLink.PAIRING_PREFS, Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(pairingChanged)
+        connectionEvents.start()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -169,6 +180,7 @@ class ClipboardService : Service() {
 
     override fun onDestroy() {
         getSharedPreferences(AgentLink.PAIRING_PREFS, Context.MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(pairingChanged)
+        connectionEvents.stop()
         generation++
         wanted = false
         stopStream()

@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Deze telefoon is nog niet gekoppeld met een computer. Sluit hem één keer aan op de computer of scan de QR-code voor koppelen (PhoneBox-instellingen › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Automatisch zoeken als de computer niet antwoordt</string>
     <string name="conn_auto_hint">Probeert elk adres van deze wifi (alleen het certificaat van de computer wordt gecontroleerd; er wordt geen token verzonden), wat kantoor- of schoolnetwerken als een scan kunnen melden. Alleen terwijl het paneel op het scherm staat: hooguit elke 45 seconden, tot 10 minuten ertussen na zoekpogingen zonder resultaat.</string>
+    <string name="conn_reconnect">Automatisch opnieuw verbinden</string>
+    <string name="conn_reconnect_hint">Probeert het meteen opnieuw als de wifi of de kabel verandert en gebruikt, zolang deze computer niet antwoordt, een andere gekoppelde computer die wel antwoordt (tot deze terug is).</string>
+    <string name="conn_following">%1$s wordt gebruikt zolang %2$s niet antwoordt.</string>
+    <string name="conn_computers">Gekoppelde computers</string>
+    <string name="conn_pc_auto">%1$s: mag worden gebruikt zolang de gekozen computer weg is</string>
+    <string name="conn_forget">Vergeten</string>
+    <string name="conn_forget_confirm">%1$s vergeten? Sluit de telefoon erop aan of scan de koppel-QR-code om hem weer te gebruiken.</string>
+    <string name="conn_forgotten">%1$s vergeten.</string>
 </resources>

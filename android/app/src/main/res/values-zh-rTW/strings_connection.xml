@@ -15,4 +15,12 @@
     <string name="conn_not_paired">這支手機尚未與電腦配對。請將它連接到電腦一次，或掃描配對 QR 碼（PhoneBox 設定 › Wi-Fi &amp; Tailscale）。</string>
     <string name="conn_auto">電腦沒有回應時自動搜尋</string>
     <string name="conn_auto_hint">會嘗試此 Wi-Fi 的每個位址（只檢查電腦的憑證，不傳送任何權杖），公司或學校網路可能會將其視為掃描。僅在面板顯示於螢幕上時進行：最多每 45 秒一次，找不到時間隔逐步延長至 10 分鐘。</string>
+    <string name="conn_reconnect">自動重新連線</string>
+    <string name="conn_reconnect_hint">Wi-Fi 或傳輸線變動時立即重試；這台電腦沒有回應時，改用另一台有回應的已配對電腦（直到這台恢復）。</string>
+    <string name="conn_following">%2$s 沒有回應，正在使用 %1$s。</string>
+    <string name="conn_computers">已配對的電腦</string>
+    <string name="conn_pc_auto">%1$s：所選電腦不在時可使用</string>
+    <string name="conn_forget">忘記</string>
+    <string name="conn_forget_confirm">要忘記 %1$s 嗎？若要再次使用，請將手機連接到它或掃描其配對 QR 圖碼。</string>
+    <string name="conn_forgotten">已忘記 %1$s。</string>
 </resources>

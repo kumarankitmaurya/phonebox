@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Bu telefon henüz bir bilgisayarla eşleştirilmedi. Bir kez bilgisayara tak ya da eşleştirme QR kodunu tara (PhoneBox ayarları › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Bilgisayar yanıt vermediğinde otomatik ara</string>
     <string name="conn_auto_hint">Bu Wi-Fi\'daki her adresi dener (yalnızca bilgisayarın sertifikası denetlenir, token gönderilmez); ofis ve okul ağları bunu tarama olarak işaretleyebilir. Yalnızca panel ekrandayken: en fazla 45 saniyede bir, bulamadıkça aralık 10 dakikaya kadar uzar.</string>
+    <string name="conn_reconnect">Otomatik olarak yeniden bağlan</string>
+    <string name="conn_reconnect_hint">Wi-Fi veya kablo değiştiğinde hemen yeniden dener ve bu bilgisayar yanıt vermezken yanıt veren başka bir eşlenmiş bilgisayarı kullanır (bu geri gelene kadar).</string>
+    <string name="conn_following">%2$s yanıt vermediği için %1$s kullanılıyor.</string>
+    <string name="conn_computers">Eşlenmiş bilgisayarlar</string>
+    <string name="conn_pc_auto">%1$s: seçilen bilgisayar yokken kullanılabilir</string>
+    <string name="conn_forget">Unut</string>
+    <string name="conn_forget_confirm">%1$s unutulsun mu? Yeniden kullanmak için telefonu ona takın veya eşleme QR kodunu tarayın.</string>
+    <string name="conn_forgotten">%1$s unutuldu.</string>
 </resources>

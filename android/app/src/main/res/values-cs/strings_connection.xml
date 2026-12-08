@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Tento telefon zatím není spárován s žádným počítačem. Jednou ho připojte k počítači nebo naskenujte QR kód pro spárování (nastavení PhoneBox › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Hledat automaticky, když počítač neodpovídá</string>
     <string name="conn_auto_hint">Zkouší každou adresu této Wi-Fi (kontroluje se jen certifikát počítače; žádný token se neodesílá), což mohou firemní nebo školní sítě nahlásit jako skenování. Jen když je panel na obrazovce: nejvýše každých 45 sekund, po neúspěšných hledáních až s 10minutovým odstupem.</string>
+    <string name="conn_reconnect">Automaticky znovu připojovat</string>
+    <string name="conn_reconnect_hint">Hned to zkusí znovu, když se změní Wi-Fi nebo kabel, a dokud tento počítač neodpovídá, použije jiný spárovaný počítač, který odpovídá (dokud se tento nevrátí).</string>
+    <string name="conn_following">Používá se %1$s, dokud %2$s neodpovídá.</string>
+    <string name="conn_computers">Spárované počítače</string>
+    <string name="conn_pc_auto">%1$s: lze použít, když zvolený počítač chybí</string>
+    <string name="conn_forget">Zapomenout</string>
+    <string name="conn_forget_confirm">Zapomenout %1$s? Chcete-li ho znovu používat, připojte k němu telefon nebo naskenujte jeho párovací QR kód.</string>
+    <string name="conn_forgotten">%1$s zapomenut.</string>
 </resources>

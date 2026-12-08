@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Acest telefon nu este încă asociat cu un computer. Conectează-l o dată la computer sau scanează codul QR de asociere (setările PhoneBox › Wi-Fi și Tailscale).</string>
     <string name="conn_auto">Caută automat când computerul nu răspunde</string>
     <string name="conn_auto_hint">Încearcă fiecare adresă din acest Wi-Fi (se verifică doar certificatul computerului; nu se trimite niciun token), lucru pe care rețelele de birou sau de școală îl pot semnala drept scanare. Doar cât panoul este pe ecran: cel mult o dată la 45 de secunde, până la 10 minute între încercări după căutări fără rezultat.</string>
+    <string name="conn_reconnect">Reconectează automat</string>
+    <string name="conn_reconnect_hint">Încearcă din nou imediat când se schimbă Wi-Fi-ul sau cablul și, cât timp acest computer nu răspunde, folosește alt computer asociat care răspunde (până revine acesta).</string>
+    <string name="conn_following">Se folosește %1$s cât timp %2$s nu răspunde.</string>
+    <string name="conn_computers">Computere asociate</string>
+    <string name="conn_pc_auto">%1$s: poate fi folosit cât computerul ales lipsește</string>
+    <string name="conn_forget">Uită</string>
+    <string name="conn_forget_confirm">Uiți %1$s? Ca să-l folosești din nou, conectează telefonul la el sau scanează codul QR de asociere.</string>
+    <string name="conn_forgotten">%1$s a fost uitat.</string>
 </resources>

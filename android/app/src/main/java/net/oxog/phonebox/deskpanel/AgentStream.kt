@@ -51,6 +51,8 @@ class AgentStream(
     @Volatile private var generation = 0
     @Volatile private var current: Closeable? = null
     private var thread: Thread? = null
+    private var sleeping = false // under [gate]: the worker is waiting before its next attempt (only then may kick() interrupt it)
+    private var kicked = false   // under [gate]: kick() cut that wait short; the next failure waits from the start again
 
     fun start() {
         val worker: Thread
@@ -77,6 +79,18 @@ class AgentStream(
         }
         try { active?.close() } catch (_: Exception) {}
         worker?.interrupt()
+    }
+
+    /**
+     * The phone's network or USB link changed: if the stream is waiting before its next attempt, it tries now, and its back-off
+     * starts over. An open stream, or one that is connecting, is left alone.
+     */
+    fun kick() {
+        synchronized(gate) {
+            if (!running || !sleeping) return
+            kicked = true
+            thread?.interrupt()
+        }
     }
 
     /**
@@ -164,20 +178,32 @@ class AgentStream(
             // under the gate, like dispatch: stop() then waits for a report in flight, and none is made after it returns (a late
             // one would overwrite the state of a stopped or replacement stream). [onFailure] must not block either.
             else if (failed) synchronized(gate) { if (alive()) onFailure?.invoke(failedWith) }
-            val wait = retryWait(opened, failedWith, failures, retryMinMs, retryMaxMs, refusedRetryMs)
+            val wait = retryWait(opened, failedWith, failures, retryMinMs, retryMaxMs, refusedRetryMs, random.nextDouble())
             if (!opened) failures++
-            if (alive()) try { Thread.sleep(wait) } catch (_: InterruptedException) {}
+            if (!alive()) continue
+            synchronized(gate) { if (gen == generation) sleeping = true }
+            try { Thread.sleep(wait) } catch (_: InterruptedException) {}
+            synchronized(gate) {
+                if (gen == generation) {
+                    sleeping = false
+                    if (kicked) { kicked = false; failures = 0 }
+                }
+            }
+            Thread.interrupted() // a kick that came just as the wait ended must not cut the next one short
         }
     }
 
     companion object {
         /** The wait before the next attempt: short after a connection that opened, [refusedMs] after a 403, else [minMs]
-         *  doubled per failure in a row ([failures] before this one), at most [maxMs]. */
-        fun retryWait(opened: Boolean, failedWith: Int?, failures: Int, minMs: Long, maxMs: Long, refusedMs: Long): Long = when {
+         *  doubled per failure in a row ([failures] before this one), at most [maxMs], ±20 % by [jitter] (0 to 1; 0.5, the
+         *  default, is none), so phones that lost the computer together don't all ask again in the same second. */
+        fun retryWait(opened: Boolean, failedWith: Int?, failures: Int, minMs: Long, maxMs: Long, refusedMs: Long, jitter: Double = 0.5): Long = when {
             opened -> 300L
             failedWith == 403 -> refusedMs
-            else -> minOf(maxMs, minMs shl minOf(failures, 16))
+            else -> (minOf(maxMs, minMs shl minOf(failures, 16)) * (0.8 + 0.4 * jitter.coerceIn(0.0, 1.0))).toLong()
         }
+
+        private val random = java.util.Random()
 
         /** How long the panel's stream stays on Wi-Fi before it looks for USB again. */
         const val WIFI_ROTATE_MS = 60_000L

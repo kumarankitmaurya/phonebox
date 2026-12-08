@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Ce téléphone n’est encore couplé à aucun ordinateur. Branchez-le une fois à l’ordinateur ou scannez le code QR de couplage (paramètres de PhoneBox › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Rechercher automatiquement quand l’ordinateur ne répond pas</string>
     <string name="conn_auto_hint">Essaie chaque adresse de ce Wi-Fi (seul le certificat de l’ordinateur est vérifié ; aucun jeton n’est envoyé), ce que les réseaux d’entreprise ou d’école peuvent signaler comme un balayage. Seulement quand le panneau est à l’écran : au plus toutes les 45 secondes, jusqu’à 10 minutes d’intervalle après des échecs.</string>
+    <string name="conn_reconnect">Se reconnecter automatiquement</string>
+    <string name="conn_reconnect_hint">Réessaie aussitôt quand le Wi-Fi ou le câble change et, tant que cet ordinateur ne répond pas, utilise un autre ordinateur associé qui répond (jusqu’à son retour).</string>
+    <string name="conn_following">%1$s est utilisé tant que %2$s ne répond pas.</string>
+    <string name="conn_computers">Ordinateurs associés</string>
+    <string name="conn_pc_auto">%1$s : peut servir quand l’ordinateur choisi est absent</string>
+    <string name="conn_forget">Oublier</string>
+    <string name="conn_forget_confirm">Oublier %1$s ? Pour l’utiliser à nouveau, branchez-y le téléphone ou scannez son code QR d’association.</string>
+    <string name="conn_forgotten">%1$s oublié.</string>
 </resources>

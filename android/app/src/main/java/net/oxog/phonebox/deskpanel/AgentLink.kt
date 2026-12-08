@@ -3,6 +3,7 @@ package net.oxog.phonebox.deskpanel
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import android.webkit.WebSettings
 import androidx.webkit.WebViewCompat
@@ -94,14 +95,34 @@ class AgentLink(private val context: Context) {
         // a computer that leaves the list (forgotten, Wi-Fi turned off on it, replaced by another certificate with the
         // same name) takes its typed and found addresses with it; a refresh of the same id keeps them
         val gone = pcs.map { it.id }.toSet() - list.map { it.id }.toSet()
+        // another computer chosen (a cable, the page overview, a pairing): it is used from now on, not the one being followed
+        if (active != activeId || followId in gone) { followId = null; chosenMissSince = 0L }
         pcs = list
         activeId = active
         val edit = prefs.edit().putString("pcs", JSONArray().apply { list.forEach { put(it.json()) } }.toString()).putString("active", active)
-        gone.forEach { edit.remove(manualKey(it)).remove(foundKey(it)) }
+        gone.forEach { edit.remove(manualKey(it)).remove(foundKey(it)).remove(autoKey(it)) }
         edit.apply()
     }
 
-    internal fun activePc(): Pc? = pcs.firstOrNull { it.id == activeId } ?: pcs.firstOrNull()
+    /** The computer the user chose (the last plugged in, or picked in the page overview). */
+    private fun chosenPc(): Pc? = pcs.firstOrNull { it.id == activeId } ?: pcs.firstOrNull()
+
+    /** The computer used over Wi-Fi: the chosen one, or while it doesn't answer, the paired computer being followed. */
+    internal fun activePc(): Pc? = followId?.let { id -> pcs.firstOrNull { it.id == id } } ?: chosenPc()
+
+    /** The name of the computer followed while the chosen one doesn't answer, or null (for the status line). */
+    fun followingPc(): String? = followId?.let { id -> pcs.firstOrNull { it.id == id }?.name }
+
+    /** The paired computers as (id, name), for Connection settings. */
+    fun pcNames(): List<Pair<String, String>> = pcs.map { it.id to it.name }
+
+    /** Whether this computer may be followed when the chosen one doesn't answer (its Auto-connect switch). */
+    fun pcAutoConnect(id: String): Boolean = prefs.getBoolean(autoKey(id), true)
+
+    fun setPcAutoConnect(id: String, on: Boolean) {
+        prefs.edit().putBoolean(autoKey(id), on).apply()
+        if (!on && followId == id) stopFollowing()
+    }
     internal fun getPinnedFactory(pin: String): SSLSocketFactory = pinnedFactory(pin)
 
     /** The paired computers for the panel: [{"id", "name", "active"}]. */
@@ -114,6 +135,8 @@ class AgentLink(private val context: Context) {
     fun select(id: String): Boolean = synchronized(pcsLock) {
         if (pcs.none { it.id == id }) return false
         savePcs(pcs, id)
+        followId = null
+        chosenMissSince = 0L
         factory = null
         preferredHost = 0
         trackpadSocket.close()
@@ -123,6 +146,7 @@ class AgentLink(private val context: Context) {
     fun forget(id: String) = synchronized(pcsLock) {
         val rest = pcs.filter { it.id != id }
         savePcs(rest, if (activeId == id) rest.firstOrNull()?.id else activeId)
+        if (followId == id) { followId = null; preferredHost = 0; factory = null }
         // also when this instance's list no longer had it (another instance forgot it first)
         prefs.edit().remove(manualKey(id)).remove(foundKey(id)).apply()
         trackpadSocket.close()
@@ -136,6 +160,7 @@ class AgentLink(private val context: Context) {
 
     private fun manualKey(id: String) = "manual_hosts_$id"
     private fun foundKey(id: String) = "found_host_$id"
+    private fun autoKey(id: String) = "auto_$id"
 
     private fun manualHosts(id: String): List<String> =
         prefs.getString(manualKey(id), "").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
@@ -407,15 +432,19 @@ class AgentLink(private val context: Context) {
         // the panel's deadline, so USB gets that deadline minus the usual 4 s (never less than 4 s itself)
         usb(method, pathAndQuery, usbReadTimeout(readTimeoutMs), body, contentType)?.let {
             route = Route.USB
+            keyRefused = false
             maybePair()
             return it
         }
         wifi(method, pathAndQuery, readTimeoutMs, body, contentType)?.let {
             route = Route.WIFI
+            keyRefused = it.code == 401 // the computer has a new key (New key in its settings): only pairing again helps
             maybeRefreshMacs()
+            if (followId == null) chosenMissSince = 0L else maybeReturn()
             return it
         }
         route = Route.NONE
+        missed()
         return Reply(503, "application/json", ByteArrayInputStream("""{"error":"offline"}""".toByteArray()))
     }
 
@@ -831,6 +860,93 @@ class AgentLink(private val context: Context) {
      */
     private var closed = false
 
+    // ---- following another paired computer while the chosen one doesn't answer (as the iOS app does, #727) ----
+
+    @Volatile private var followId: String? = null   // in memory only: the saved choice never changes on its own
+
+    /** The computer answered over Wi-Fi but refused this phone's key: shown as "pair again" instead of "not connected". */
+    @Volatile var keyRefused = false
+        private set
+    @Volatile private var chosenMissSince = 0L      // since when the chosen computer hasn't answered (0: it does)
+    @Volatile private var lastFailoverTry = 0L
+    @Volatile private var lastReturnTry = 0L
+    @Volatile private var failoverBusy = false
+
+    /** The phone's network or USB link changed: start over with the address order and the USB probe, and try again now. */
+    fun linkChanged() {
+        preferredHost = 0
+        usbHealth.reset()
+        lastFailoverTry = 0L
+        lastReturnTry = 0L
+    }
+
+    private fun stopFollowing() {
+        followId = null
+        preferredHost = 0
+        factory = null
+        trackpadSocket.close()
+    }
+
+    /** No route answered a request. Over a while without the chosen computer, look for another paired one that answers. */
+    private fun missed() {
+        val now = SystemClock.elapsedRealtime()
+        if (followId != null) {
+            // the computer being followed went away too: back to the chosen one (still away since chosenMissSince), and
+            // look again at the next due time
+            stopFollowing()
+            return
+        }
+        if (chosenMissSince == 0L) chosenMissSince = now
+        val chosen = chosenPc() ?: return
+        val candidates = Failover.candidates(pcs.map { it.id }, chosen.id, autoReconnect(context), ::pcAutoConnect)
+        if (candidates.isEmpty() || !Failover.due(chosenMissSince, now, lastFailoverTry, Failover.jittered(Failover.RETRY_MS, Math.random()))) return
+        lastFailoverTry = now
+        runProbe {
+            for (id in candidates) {
+                val pc = pcs.firstOrNull { it.id == id } ?: continue
+                if (answers(pc)) {
+                    if (chosenPc()?.id == chosen.id && followId == null && chosenMissSince != 0L) {
+                        followId = pc.id
+                        lastReturnTry = SystemClock.elapsedRealtime()
+                        preferredHost = 0
+                        factory = null
+                        trackpadSocket.close()
+                    }
+                    break
+                }
+            }
+        }
+    }
+
+    /** While following another computer, check now and then whether the chosen one answers again, and go back to it. */
+    private fun maybeReturn() {
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastReturnTry < Failover.jittered(Failover.RETRY_MS, Math.random())) return
+        lastReturnTry = now
+        val chosen = chosenPc() ?: return
+        runProbe {
+            if (followId != null && answers(chosen)) {
+                stopFollowing()
+                chosenMissSince = 0L
+            }
+        }
+    }
+
+    private fun runProbe(probe: () -> Unit) {
+        if (failoverBusy) return
+        failoverBusy = true
+        try {
+            background.execute { try { probe() } catch (_: Exception) {} finally { failoverBusy = false } }
+        } catch (_: java.util.concurrent.RejectedExecutionException) { failoverBusy = false }
+    }
+
+    /** The computer answers over Wi-Fi with its pinned certificate and accepts its key (any answer but a refusal). */
+    private fun answers(pc: Pc): Boolean {
+        val reply = wifi("GET", "/api/mqtt/status", 3000, null, null, target = pc) ?: return false
+        try { reply.body.close() } catch (_: Exception) {}
+        return Failover.accepted(reply.code)
+    }
+
     fun close() {
         synchronized(pcsLock) { closed = true }
         trackpadSocket.close()
@@ -1077,6 +1193,14 @@ class AgentLink(private val context: Context) {
             header?.trim()?.toIntOrNull()?.coerceIn(REQUEST_READ_TIMEOUT, MAX_REQUEST_READ_TIMEOUT) ?: REQUEST_READ_TIMEOUT
         /** The paired computers' preferences. Each AgentLink reads them once, so the clipboard service watches them for changes. */
         const val PAIRING_PREFS = "pairing"
+
+        /** Connection settings › Reconnect automatically (on by default): network and cable events, and following another computer. */
+        fun autoReconnect(context: Context): Boolean =
+            context.getSharedPreferences(PAIRING_PREFS, Context.MODE_PRIVATE).getBoolean("auto_reconnect", true)
+
+        fun setAutoReconnect(context: Context, on: Boolean) {
+            context.getSharedPreferences(PAIRING_PREFS, Context.MODE_PRIVATE).edit().putBoolean("auto_reconnect", on).apply()
+        }
     }
 }
 
@@ -1275,4 +1399,26 @@ class TrackpadSocket(private val link: AgentLink) {
             try { s?.close() } catch (_: Exception) {}
         }
     }
+}
+
+/**
+ * When and where the phone looks for another paired computer while the chosen one doesn't answer: only computers whose
+ * Auto-connect switch is on, only with Reconnect automatically on, first after [AFTER_MS] without an answer and then at
+ * most every [RETRY_MS] (with jitter, so several phones don't all ask in the same second). Pure, for the tests.
+ */
+internal object Failover {
+    const val AFTER_MS = 30_000L
+    const val RETRY_MS = 30_000L
+
+    fun candidates(ids: List<String>, chosen: String?, autoOn: Boolean, auto: (String) -> Boolean): List<String> =
+        if (!autoOn || chosen == null) emptyList() else ids.filter { it != chosen && auto(it) }
+
+    fun due(missSince: Long, now: Long, lastTry: Long, waitMs: Long): Boolean =
+        missSince > 0L && now - missSince >= AFTER_MS && (lastTry == 0L || now - lastTry >= waitMs)
+
+    /** [ms] ±20 %; [r] is a number from 0 to 1. */
+    fun jittered(ms: Long, r: Double): Long = (ms * (0.8 + 0.4 * r.coerceIn(0.0, 1.0))).toLong()
+
+    /** An answer from a running agent that accepts this phone: anything but a refusal of the key (401, 403) or a server error. */
+    fun accepted(code: Int): Boolean = code in 200..499 && code != 401 && code != 403
 }

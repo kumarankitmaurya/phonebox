@@ -15,4 +15,12 @@
     <string name="conn_not_paired">Điện thoại này chưa ghép nối với máy tính nào. Hãy cắm vào máy tính một lần hoặc quét mã QR ghép nối (cài đặt PhoneBox › Wi-Fi &amp; Tailscale).</string>
     <string name="conn_auto">Tự động tìm khi máy tính không phản hồi</string>
     <string name="conn_auto_hint">Thử mọi địa chỉ của Wi-Fi này (chỉ kiểm tra chứng chỉ của máy tính; không gửi token nào), điều mà mạng văn phòng hoặc trường học có thể coi là quét mạng. Chỉ khi bảng điều khiển đang hiện trên màn hình: tối đa một lần mỗi 45 giây, giãn đến 10 phút sau những lần không tìm thấy.</string>
+    <string name="conn_reconnect">Tự động kết nối lại</string>
+    <string name="conn_reconnect_hint">Thử lại ngay khi Wi-Fi hoặc cáp thay đổi, và trong lúc máy tính này không trả lời, dùng một máy tính đã ghép nối khác có trả lời (cho đến khi máy này quay lại).</string>
+    <string name="conn_following">Đang dùng %1$s vì %2$s không trả lời.</string>
+    <string name="conn_computers">Máy tính đã ghép nối</string>
+    <string name="conn_pc_auto">%1$s: có thể dùng khi máy tính đã chọn vắng mặt</string>
+    <string name="conn_forget">Quên</string>
+    <string name="conn_forget_confirm">Quên %1$s? Để dùng lại, hãy cắm điện thoại vào máy đó hoặc quét mã QR ghép nối của nó.</string>
+    <string name="conn_forgotten">Đã quên %1$s.</string>
 </resources>
